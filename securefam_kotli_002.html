@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureFam – Kotli Branch 002</title>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --orange: #ff8c00;
+            --orange-dark: #e07a00;
+            --orange-light: #fff3e0;
+            --orange-glow: rgba(255,140,0,0.18);
+            --navy: #1a2340;
+            --navy-mid: #243056;
+            --navy-light: #2e3d6b;
+            --white: #fff;
+            --gray-bg: #f4f6fb;
+            --text: #1e2340;
+            --text-light: #6b7a99;
+            --success: #22c55e;
+            --danger: #ef4444;
+            --info: #3b82f6;
+            --shadow: 0 4px 24px rgba(26,35,64,0.10);
+            --shadow-orange: 0 4px 24px rgba(255,140,0,0.18);
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--gray-bg);
+            color: var(--text);
+        }
+
+        /* ─── LOGIN ─── */
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1a2340 0%, #2e3d6b 50%, #ff8c00 150%);
+            position: relative;
+            overflow: hidden;
+        }
+        .login-page::before {
+            content:'';
+            position:absolute;
+            width:500px; height:500px;
+            background: radial-gradient(circle, rgba(255,140,0,0.15) 0%, transparent 70%);
+            top:-100px; right:-100px; border-radius:50%;
+        }
+        .login-page::after {
+            content:'';
+            position:absolute;
+            width:300px; height:300px;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+            bottom:-50px; left:-50px; border-radius:50%;
+        }
+        .login-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 48px 40px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            position: relative;
+            z-index:2;
+        }
+        .login-logo {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        .login-logo .brand {
+            font-family: 'Baloo 2', cursive;
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--orange);
+            line-height:1;
+        }
+        .login-logo .sub {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-top: 4px;
+            letter-spacing: 0.5px;
+        }
+        .login-logo .branch-badge {
+            display: inline-block;
+            background: var(--navy);
+            color: var(--orange);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 12px;
+            border-radius: 20px;
+            margin-top: 8px;
+            letter-spacing: 1px;
+        }
+        .lbl { font-size:13px; font-weight:600; color:var(--text); margin-bottom:6px; display:block; }
+        .inp {
+            width:100%; padding:13px 16px;
+            border: 2px solid #e8ecf4;
+            border-radius: 10px;
+            font-size:15px; font-family:'Poppins',sans-serif;
+            transition: border 0.2s;
+            background: #fafbff;
+        }
+        .inp:focus { outline:none; border-color:var(--orange); background:#fff; }
+        .fg { margin-bottom:18px; }
+        .login-btn {
+            width:100%; padding:15px;
+            background: linear-gradient(135deg, var(--orange) 0%, var(--orange-dark) 100%);
+            color:#fff; border:none; border-radius:12px;
+            font-size:16px; font-weight:700; font-family:'Poppins',sans-serif;
+            cursor:pointer; transition: all 0.3s;
+            box-shadow: var(--shadow-orange);
+            margin-top:8px;
+            letter-spacing: 0.5px;
+        }
+        .login-btn:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(255,140,0,0.4); }
+
+        /* ─── DASHBOARD ─── */
+        .dashboard { display:none; height:100vh; overflow:hidden; flex-direction:column; }
+        .dashboard.show { display:flex; }
+
+        /* Header */
+        .topbar {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+            color:#fff;
+            padding: 0 24px;
+            height: 62px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.2);
+            flex-shrink:0;
+            z-index:100;
+        }
+        .topbar-left { display:flex; align-items:center; gap:14px; }
+        .topbar-brand {
+            font-family: 'Baloo 2', cursive;
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--orange);
+        }
+        .topbar-branch {
+            background: var(--orange);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+        }
+        .topbar-right { display:flex; align-items:center; gap:16px; }
+        .topbar-user { font-size:13px; color:#c8d0e8; }
+        .topbar-user strong { color:#fff; }
+        .topbar-clock { font-size:13px; color:var(--orange); font-weight:600; font-variant-numeric: tabular-nums; }
+        .logout-btn {
+            padding:7px 18px;
+            background: rgba(255,140,0,0.15);
+            color: var(--orange);
+            border: 1.5px solid var(--orange);
+            border-radius: 8px;
+            font-size:13px; font-weight:600;
+            cursor:pointer; transition:all 0.2s;
+            font-family:'Poppins',sans-serif;
+        }
+        .logout-btn:hover { background:var(--orange); color:#fff; }
+        .ham-btn {
+            display:none; background:none; border:none;
+            color:#fff; font-size:22px; cursor:pointer; padding:4px;
+        }
+
+        /* Layout */
+        .layout { display:flex; flex:1; overflow:hidden; }
+
+        /* Sidebar */
+        .sidebar {
+            width: 240px;
+            background: var(--navy);
+            overflow-y:auto;
+            flex-shrink:0;
+            padding: 16px 0;
+        }
+        .sidebar-section {
+            font-size:10px; font-weight:700; color:#4a5680;
+            padding: 8px 20px 4px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+        .nav-item {
+            display:flex; align-items:center; gap:10px;
+            padding: 12px 20px;
+            color: #8a98c0;
+            cursor:pointer;
+            border-left: 3px solid transparent;
+            transition: all 0.2s;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .nav-item:hover { color:#fff; background:rgba(255,140,0,0.08); border-left-color:rgba(255,140,0,0.4); }
+        .nav-item.active { color:#fff; background:rgba(255,140,0,0.15); border-left-color:var(--orange); }
+        .nav-item .nav-icon { font-size:16px; width:20px; text-align:center; }
+
+        /* Content */
+        .main-content { flex:1; overflow-y:auto; background:var(--gray-bg); padding:24px; }
+
+        /* ─── Cards ─── */
+        .page-title {
+            font-family:'Baloo 2',cursive;
+            font-size:26px; font-weight:700;
+            color: var(--navy);
+            margin-bottom:20px;
+            display:flex; align-items:center; gap:10px;
+        }
+        .page-title span { color:var(--orange); }
+
+        .card {
+            background:#fff;
+            border-radius:16px;
+            padding:24px;
+            margin-bottom:20px;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--orange);
+        }
+        .card-title {
+            font-size:16px; font-weight:700;
+            color:var(--navy); margin-bottom:18px;
+            display:flex; align-items:center; gap:8px;
+        }
+        .card-title .ico { font-size:18px; }
+        .section-label {
+            font-size:12px; font-weight:700; color:var(--orange);
+            text-transform:uppercase; letter-spacing:1px;
+            margin: 18px 0 10px;
+            padding-top:16px;
+            border-top:1px solid #f0f0f8;
+        }
+        .section-label:first-child { margin-top:0; padding-top:0; border-top:none; }
+
+        /* Button Grid */
+        .btn-grid {
+            display:grid;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap:10px;
+        }
+        .act-btn {
+            display:flex; align-items:center; justify-content:center; gap:8px;
+            padding:13px 16px;
+            background:#fff;
+            color:var(--navy);
+            text-decoration:none;
+            border-radius:10px;
+            border: 2px solid #e5e9f5;
+            font-size:13px; font-weight:600;
+            transition:all 0.25s;
+            text-align:center;
+        }
+        .act-btn:hover {
+            border-color:var(--orange);
+            background:var(--orange-light);
+            color:var(--orange-dark);
+            transform:translateY(-2px);
+            box-shadow: var(--shadow-orange);
+        }
+
+        /* ─── IFRAME LIST ─── */
+        .iframe-wrap {
+            width:100%;
+            border-radius:12px;
+            overflow:hidden;
+            box-shadow:var(--shadow);
+            border:2px solid #e8ecf4;
+            margin-top:10px;
+        }
+        .iframe-wrap iframe {
+            width:100%; height:480px;
+            border:none; display:block;
+        }
+        .iframe-toolbar {
+            display:flex; justify-content:space-between; align-items:center;
+            background:var(--navy); color:#fff;
+            padding:10px 16px; font-size:13px;
+        }
+        .iframe-toolbar a {
+            color:var(--orange); font-weight:600; font-size:12px;
+            text-decoration:none;
+        }
+        .iframe-toolbar a:hover { text-decoration:underline; }
+
+        /* ─── CALCULATOR ─── */
+        .calc-tabs {
+            display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap;
+        }
+        .calc-tab {
+            padding:9px 20px;
+            border-radius:8px;
+            border: 2px solid #e5e9f5;
+            background:#fff;
+            color:var(--text-light);
+            font-size:13px; font-weight:600;
+            cursor:pointer; transition:all 0.2s;
+            font-family:'Poppins',sans-serif;
+        }
+        .calc-tab.active {
+            background:var(--orange);
+            border-color:var(--orange);
+            color:#fff;
+            box-shadow:var(--shadow-orange);
+        }
+        .calc-panel { display:none; }
+        .calc-panel.active { display:block; }
+
+        .calc-grid {
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:16px;
+        }
+        @media(max-width:640px){ .calc-grid{grid-template-columns:1fr;} }
+
+        .form-row { margin-bottom:14px; }
+        .form-lbl { font-size:12px; font-weight:600; color:var(--text-light); margin-bottom:5px; display:block; text-transform:uppercase; letter-spacing:0.5px; }
+        .form-inp {
+            width:100%; padding:11px 14px;
+            border:2px solid #e5e9f5;
+            border-radius:9px;
+            font-size:14px; font-family:'Poppins',sans-serif;
+            transition:border 0.2s;
+        }
+        .form-inp:focus { outline:none; border-color:var(--orange); }
+        .form-sel {
+            width:100%; padding:11px 14px;
+            border:2px solid #e5e9f5;
+            border-radius:9px;
+            font-size:14px; font-family:'Poppins',sans-serif;
+            background:#fff; cursor:pointer;
+            transition:border 0.2s;
+        }
+        .form-sel:focus { outline:none; border-color:var(--orange); }
+
+        .calc-btn {
+            width:100%; padding:13px;
+            background:linear-gradient(135deg,var(--orange),var(--orange-dark));
+            color:#fff; border:none; border-radius:10px;
+            font-size:15px; font-weight:700; font-family:'Poppins',sans-serif;
+            cursor:pointer; transition:all 0.3s; margin-top:8px;
+            box-shadow:var(--shadow-orange);
+        }
+        .calc-btn:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(255,140,0,0.4); }
+
+        .result-box {
+            background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 100%);
+            border-radius:14px;
+            padding:22px;
+            color:#fff;
+            margin-top:4px;
+        }
+        .result-title { font-size:12px; color:#8a98c0; text-transform:uppercase; letter-spacing:1px; margin-bottom:14px; font-weight:600; }
+        .result-row {
+            display:flex; justify-content:space-between; align-items:center;
+            padding:8px 0;
+            border-bottom:1px solid rgba(255,255,255,0.07);
+            font-size:14px;
+        }
+        .result-row:last-child { border-bottom:none; }
+        .result-row .r-lbl { color:#8a98c0; }
+        .result-row .r-val { font-weight:700; color:#fff; font-size:15px; }
+        .result-highlight {
+            background:rgba(255,140,0,0.15);
+            border-radius:10px;
+            padding:14px 16px;
+            margin-top:12px;
+            display:flex; justify-content:space-between; align-items:center;
+        }
+        .result-highlight .rh-lbl { color:var(--orange); font-size:13px; font-weight:600; }
+        .result-highlight .rh-val { color:#fff; font-size:22px; font-weight:800; font-variant-numeric:tabular-nums; }
+
+        /* Schedule Table */
+        .schedule-wrap {
+            margin-top:16px;
+            max-height:280px;
+            overflow-y:auto;
+            border-radius:10px;
+            border:1px solid #e8ecf4;
+        }
+        .schedule-table {
+            width:100%; border-collapse:collapse;
+            font-size:13px;
+        }
+        .schedule-table th {
+            background:var(--navy);
+            color:#fff;
+            padding:9px 12px;
+            text-align:left;
+            font-size:12px;
+            font-weight:600;
+            position:sticky; top:0;
+        }
+        .schedule-table td {
+            padding:8px 12px;
+            border-bottom:1px solid #f0f3fb;
+        }
+        .schedule-table tr:nth-child(even) td { background:#fafbff; }
+        .schedule-table tr:hover td { background:var(--orange-light); }
+
+        /* ─── JOURNAL ENTRY ─── */
+        .je-form { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+        @media(max-width:640px){ .je-form{grid-template-columns:1fr;} }
+        .je-full { grid-column:1/-1; }
+
+        .je-table-wrap {
+            margin-top:16px;
+            border-radius:12px;
+            border:2px solid #e8ecf4;
+            overflow:hidden;
+        }
+        .je-table {
+            width:100%; border-collapse:collapse;
+            font-size:13px;
+        }
+        .je-table th {
+            background:var(--navy);
+            color:#fff;
+            padding:11px 14px;
+            text-align:left;
+            font-size:12px;
+            font-weight:700;
+        }
+        .je-table td {
+            padding:10px 14px;
+            border-bottom:1px solid #f0f3fb;
+            vertical-align:middle;
+        }
+        .je-table tr.debit td { background:#fff8f8; }
+        .je-table tr.credit td { background:#f8fff8; padding-left:30px; }
+        .je-table tfoot td {
+            background:#f4f6fb;
+            font-weight:700;
+            font-size:14px;
+            padding:12px 14px;
+            border-top:2px solid var(--orange);
+        }
+        .badge-dr { background:#fee2e2; color:#dc2626; font-size:11px; font-weight:700; padding:2px 8px; border-radius:5px; }
+        .badge-cr { background:#dcfce7; color:#16a34a; font-size:11px; font-weight:700; padding:2px 8px; border-radius:5px; }
+
+        .je-actions { display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; }
+        .btn-primary { padding:11px 24px; background:var(--orange); color:#fff; border:none; border-radius:9px; font-size:14px; font-weight:700; font-family:'Poppins',sans-serif; cursor:pointer; transition:all 0.2s; }
+        .btn-primary:hover { background:var(--orange-dark); transform:translateY(-1px); }
+        .btn-secondary { padding:11px 24px; background:#fff; color:var(--text); border:2px solid #e5e9f5; border-radius:9px; font-size:14px; font-weight:600; font-family:'Poppins',sans-serif; cursor:pointer; transition:all 0.2s; }
+        .btn-secondary:hover { border-color:var(--navy); color:var(--navy); }
+
+        /* ─── JOURNAL LOG ─── */
+        .je-log {
+            margin-top:20px;
+        }
+        .je-log-entry {
+            background:#fff;
+            border-radius:12px;
+            border:1px solid #e8ecf4;
+            border-left:4px solid var(--orange);
+            padding:16px;
+            margin-bottom:12px;
+        }
+        .je-log-header {
+            display:flex; justify-content:space-between; align-items:center;
+            margin-bottom:10px;
+        }
+        .je-log-id { font-size:12px; font-weight:700; color:var(--orange); letter-spacing:1px; }
+        .je-log-date { font-size:12px; color:var(--text-light); }
+        .je-log-desc { font-size:14px; font-weight:600; color:var(--navy); margin-bottom:8px; }
+
+        /* Dashboard Stats */
+        .stats-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:16px; margin-bottom:20px; }
+        .stat-card {
+            background:#fff;
+            border-radius:14px;
+            padding:20px;
+            box-shadow:var(--shadow);
+            display:flex; flex-direction:column; gap:6px;
+            border-bottom:4px solid var(--orange);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .stat-card:hover { transform:translateY(-3px); box-shadow:var(--shadow-orange); }
+        .stat-icon { font-size:28px; }
+        .stat-val { font-size:26px; font-weight:800; color:var(--navy); font-family:'Baloo 2',cursive; min-height:36px; }
+        .stat-lbl { font-size:12px; color:var(--text-light); font-weight:500; }
+        .stat-sub { font-size:11px; color:var(--success); font-weight:600; margin-top:2px; }
+        .stat-loading {
+            display:inline-block;
+            width:60px; height:20px;
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size:200% 100%;
+            animation:shimmer 1.2s infinite;
+            border-radius:5px;
+            vertical-align:middle;
+        }
+        @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+        @keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+
+        /* Alert */
+        .alert {
+            padding:12px 16px;
+            border-radius:9px;
+            font-size:13px;
+            font-weight:500;
+            margin-bottom:14px;
+            display:none;
+        }
+        .alert.show { display:block; }
+        .alert-success { background:#dcfce7; color:#16a34a; border:1px solid #86efac; }
+        .alert-error { background:#fee2e2; color:#dc2626; border:1px solid #fca5a5; }
+        .alert-info { background:#dbeafe; color:#1d4ed8; border:1px solid #93c5fd; }
+
+        /* Responsive */
+        @media(max-width:768px){
+            .sidebar {
+                position:fixed; left:-240px; top:62px;
+                height:calc(100vh - 62px);
+                z-index:200; transition:left 0.3s;
+            }
+            .sidebar.open { left:0; }
+            .ham-btn { display:block; }
+            .topbar-user { display:none; }
+            .topbar-clock { display:none; }
+            .main-content { padding:16px; }
+        }
+
+        /* Section hidden by default */
+        .section { display:none; }
+        .section.active { display:block; }
+
+        /* Print styles for Journal */
+        @media print {
+            .sidebar, .topbar, .je-actions, .calc-tabs, .nav-item, .btn-grid { display:none !important; }
+            .main-content { padding:0; }
+            .card { box-shadow:none; border:1px solid #ccc; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ════════════════════════ LOGIN ════════════════════════ -->
+<div id="loginPage" class="login-page">
+    <div class="login-card">
+        <div class="login-logo">
+            <div class="brand">SecureFam</div>
+            <div class="sub">Development Foundation</div>
+            <div class="branch-badge">BRANCH KOTLI – 002</div>
+        </div>
+
+        <div id="loginAlert" class="alert alert-error"></div>
+
+        <div class="fg">
+            <label class="lbl">User ID</label>
+            <input type="text" id="userId" class="inp" placeholder="Enter User ID" autocomplete="username">
+        </div>
+        <div class="fg">
+            <label class="lbl">Password</label>
+            <input type="password" id="password" class="inp" placeholder="Enter Password" autocomplete="current-password">
+        </div>
+        <button class="login-btn" onclick="handleLogin()">Login to Dashboard</button>
+    </div>
+</div>
+
+<!-- ════════════════════════ DASHBOARD ════════════════════════ -->
+<div id="dashboard" class="dashboard">
+
+    <!-- Topbar -->
+    <div class="topbar">
+        <div class="topbar-left">
+            <button class="ham-btn" onclick="toggleSidebar()">☰</button>
+            <span class="topbar-brand">SecureFam</span>
+            <span class="topbar-branch">KOTLI 002</span>
+        </div>
+        <div class="topbar-right">
+            <span class="topbar-user"><strong>Jyoti</strong> | Kotli Branch</span>
+            <span class="topbar-clock" id="clock">--:--:--</span>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <div class="layout">
+
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-section">Main</div>
+            <div class="nav-item active" onclick="showSection('home')"><span class="nav-icon">📊</span> Dashboard</div>
+            <div class="nav-item" onclick="showSection('member')"><span class="nav-icon">👥</span> Member</div>
+            <div class="nav-item" onclick="showSection('contribution')"><span class="nav-icon">💰</span> Contribution</div>
+            <div class="nav-item" onclick="showSection('loan')"><span class="nav-icon">🏦</span> Loan</div>
+            <div class="nav-item" onclick="showSection('emi')"><span class="nav-icon">📅</span> EMI</div>
+            <div class="sidebar-section">Tools</div>
+            <div class="nav-item" onclick="showSection('calculator')"><span class="nav-icon">🧮</span> Calculator</div>
+            <div class="nav-item" onclick="showSection('journal')"><span class="nav-icon">📒</span> Journal Entry</div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content" id="mainContent" onclick="closeSidebarOnMobile()">
+
+            <!-- ── HOME ── -->
+            <div id="sec-home" class="section active">
+                <div class="page-title">📊 <span>Dashboard</span> Overview</div>
+
+                <!-- Live Stats Banner -->
+                <div id="stats-banner" style="display:flex;align-items:center;gap:10px;background:#fff3e0;border:1.5px solid #ff8c00;border-radius:10px;padding:10px 16px;margin-bottom:16px;font-size:13px;color:#7c4700;">
+                    <span style="font-size:18px;animation:spin 1s linear infinite;display:inline-block" id="stats-spinner">🔄</span>
+                    <span id="stats-banner-text">Sheets se live data fetch ho raha hai...</span>
+                    <button onclick="loadDashboardStats()" style="margin-left:auto;padding:5px 14px;background:#ff8c00;color:#fff;border:none;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Poppins',sans-serif;">↻ Refresh</button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card" id="sc-members">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-val" id="sv-members"><span class="stat-loading"></span></div>
+                        <div class="stat-lbl">Total Members</div>
+                        <div class="stat-sub" id="ss-members"></div>
+                    </div>
+                    <div class="stat-card" id="sc-contrib">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-val" id="sv-contrib"><span class="stat-loading"></span></div>
+                        <div class="stat-lbl">Total Contributions</div>
+                        <div class="stat-sub" id="ss-contrib"></div>
+                    </div>
+                    <div class="stat-card" id="sc-loans">
+                        <div class="stat-icon">🏦</div>
+                        <div class="stat-val" id="sv-loans"><span class="stat-loading"></span></div>
+                        <div class="stat-lbl">Total Loans</div>
+                        <div class="stat-sub" id="ss-loans"></div>
+                    </div>
+                    <div class="stat-card" id="sc-emi">
+                        <div class="stat-icon">📅</div>
+                        <div class="stat-val" id="sv-emi"><span class="stat-loading"></span></div>
+                        <div class="stat-lbl">EMI Records</div>
+                        <div class="stat-sub" id="ss-emi"></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title"><span class="ico">⚡</span> Quick Links</div>
+                    <div class="btn-grid">
+                        <a href="https://forms.gle/hHahjXfE9pzowz989" target="_blank" class="act-btn">📋 Daily Task Planner</a>
+                        <a href="https://forms.gle/5YBH2QMrjsFtu79w7" target="_blank" class="act-btn">📝 Daily Feedback Form</a>
+                        <a href="https://forms.gle/4M6zbBdZ62v5VvNx5" target="_blank" class="act-btn">📊 Assessment Form</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── MEMBER ── -->
+            <div id="sec-member" class="section">
+                <div class="page-title">👥 <span>Member</span> Management</div>
+                <div class="card">
+                    <div class="card-title"><span class="ico">📝</span> Member Registration</div>
+                    <div class="btn-grid">
+                        <a href="https://forms.gle/DBjKsLpx4c6f3jny6" target="_blank" class="act-btn">📝 Member Registration Form</a>
+                    </div>
+                    <div class="section-label">Member List</div>
+                    <div class="iframe-wrap">
+                        <div class="iframe-toolbar">
+                            <span>📋 Member List – Kotli 002</span>
+                            <a href="https://docs.google.com/spreadsheets/d/1UVRuDI-23Pdck0FT-PE8rZhFMzaxsRzRuSmvrMauK-c/edit?usp=sharing" target="_blank">Open in New Tab ↗</a>
+                        </div>
+                        <iframe src="https://docs.google.com/spreadsheets/d/1UVRuDI-23Pdck0FT-PE8rZhFMzaxsRzRuSmvrMauK-c/edit?rm=minimal&embedded=true" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── CONTRIBUTION ── -->
+            <div id="sec-contribution" class="section">
+                <div class="page-title">💰 <span>Contribution</span> Management</div>
+
+                <div class="card">
+                    <div class="card-title"><span class="ico">📋</span> Advance Contribution</div>
+                    <div class="btn-grid">
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSewQ5cK38DL05KsKgHnRey0I6lAoz8MulJym30gDKoe_LHy-A/viewform" target="_blank" class="act-btn">📄 Pre Membership & Consent</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title"><span class="ico">📑</span> Plan Selection</div>
+                    <div class="btn-grid">
+                        <a href="https://forms.gle/25x1NViPiZxYSoLB7" target="_blank" class="act-btn">📝 Plan Selection Form</a>
+                    </div>
+                    <div class="section-label">Plan Selection List</div>
+                    <div class="iframe-wrap">
+                        <div class="iframe-toolbar">
+                            <span>📋 Plan Selection List</span>
+                            <a href="https://docs.google.com/spreadsheets/d/1pT0n_9dcg4TVVv5a3EI3k5o866RIsV9Q49RRswo7PYo/edit?usp=sharing" target="_blank">Open in New Tab ↗</a>
+                        </div>
+                        <iframe src="https://docs.google.com/spreadsheets/d/1pT0n_9dcg4TVVv5a3EI3k5o866RIsV9Q49RRswo7PYo/edit?rm=minimal&embedded=true" loading="lazy"></iframe>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title"><span class="ico">💵</span> Daily / Monthly / Fixed Contribution</div>
+                    <div class="btn-grid">
+                        <a href="https://forms.gle/PTRLsCVn6gdXLiXS7" target="_blank" class="act-btn">📝 Contribution Form</a>
+                    </div>
+                    <div class="section-label">Contribution List</div>
+                    <div class="iframe-wrap">
+                        <div class="iframe-toolbar">
+                            <span>📋 Contribution List</span>
+                            <a href="https://docs.google.com/spreadsheets/d/1WIVfbyxnSMcIPWRUMmUl7CWboYD_iD9igA5SGTxmr8w/edit?usp=sharing" target="_blank">Open in New Tab ↗</a>
+                        </div>
+                        <iframe src="https://docs.google.com/spreadsheets/d/1WIVfbyxnSMcIPWRUMmUl7CWboYD_iD9igA5SGTxmr8w/edit?rm=minimal&embedded=true" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── LOAN ── -->
+            <div id="sec-loan" class="section">
+                <div class="page-title">🏦 <span>Loan</span> Management</div>
+
+                <div class="card">
+                    <div class="card-title"><span class="ico">🏠</span> Personal Loan</div>
+                    <div class="btn-grid">
+                        <a href="https://forms.gle/sGnWjo1Z1wtmb8Aq8" target="_blank" class="act-btn">📝 Personal Loan Form</a>
+                    </div>
+                    <div class="section-label">Personal Loan List</div>
+                    <div class="iframe-wrap">
+                        <div class="iframe-toolbar">
+                            <span>📋 Personal Loan List</span>
+                            <a href="https://docs.google.com/spreadsheets/d/1Q9RLPHV3VmcFYhaKerOxVQQ6lV5DpNc5J3XBLcDgBfA/edit?usp=sharing" target="_blank">Open in New Tab ↗</a>
+                        </div>
+                        <iframe src="https://docs.google.com/spreadsheets/d/1Q9RLPHV3VmcFYhaKerOxVQQ6lV5DpNc5J3XBLcDgBfA/edit?rm=minimal&embedded=true" loading="lazy"></iframe>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title"><span class="ico">📆</span> Daily Recovery Loan</div>
+                    <div class="btn-grid">
+                        <a href="https://forms.gle/D8E82oYptqwXU4wj7" target="_blank" class="act-btn">📝 Daily Recovery Form</a>
+                    </div>
+                    <div class="section-label">Daily Recovery List</div>
+                    <div class="iframe-wrap">
+                        <div class="iframe-toolbar">
+                            <span>📋 Daily Recovery List</span>
+                            <a href="https://docs.google.com/spreadsheets/d/1OAj7MzX2duBvC5L-iYWtQELYkIMK9Zev0bIvGN_CWWU/edit?usp=sharing" target="_blank">Open in New Tab ↗</a>
+                        </div>
+                        <iframe src="https://docs.google.com/spreadsheets/d/1OAj7MzX2duBvC5L-iYWtQELYkIMK9Zev0bIvGN_CWWU/edit?rm=minimal&embedded=true" loading="lazy"></iframe>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title"><span class="ico">🤝</span> Group Loan</div>
+                    <div class="btn-grid">
+                        <a href="https://forms.gle/huaFb8HLSYrEtDK38" target="_blank" class="act-btn">📝 Group Loan Form</a>
+                    </div>
+                    <div class="section-label">Group Loan List</div>
+                    <div class="iframe-wrap">
+                        <div class="iframe-toolbar">
+                            <span>📋 Group Loan List</span>
+                            <a href="https://docs.google.com/spreadsheets/d/1Av13On4HZbp_BD1Zv7LLGLW76iq94C19XyKtlT92Bqo/edit?usp=sharing" target="_blank">Open in New Tab ↗</a>
+                        </div>
+                        <iframe src="https://docs.google.com/spreadsheets/d/1Av13On4HZbp_BD1Zv7LLGLW76iq94C19XyKtlT92Bqo/edit?rm=minimal&embedded=true" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── EMI ── -->
+            <div id="sec-emi" class="section">
+                <div class="page-title">📅 <span>EMI</span> Management</div>
+
+                <div class="card">
+                    <div class="card-title"><span class="ico">☀️</span> Daily Loan EMI Recovery</div>
+                    <div class="btn-grid">
+                        <a href="https://forms.gle/kUten4VbioYB1uHz7" target="_blank" class="act-btn">📝 Daily EMI Form</a>
+                    </div>
+                    <div class="section-label">Daily EMI List</div>
+                    <div class="iframe-wrap">
+                        <div class="iframe-toolbar">
+                            <span>📋 Daily EMI List</span>
+                            <a href="https://docs.google.com/spreadsheets/d/1t6ndt73IxZj-n2wQjNkkOOr3ccgtWeTu1VYzMyns3G8/edit?usp=sharing" target="_blank">Open in New Tab ↗</a>
+                        </div>
+                        <iframe src="https://docs.google.com/spreadsheets/d/1t6ndt73IxZj-n2wQjNkkOOr3ccgtWeTu1VYzMyns3G8/edit?rm=minimal&embedded=true" loading="lazy"></iframe>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title"><span class="ico">📆</span> Monthly Loan EMI Recovery</div>
+                    <div class="btn-grid">
+                        <a href="https://forms.gle/grqeMMJ3ATqSRo9q6" target="_blank" class="act-btn">📝 Monthly EMI Form</a>
+                    </div>
+                    <div class="section-label">Monthly EMI List</div>
+                    <div class="iframe-wrap">
+                        <div class="iframe-toolbar">
+                            <span>📋 Monthly EMI List</span>
+                            <a href="https://docs.google.com/spreadsheets/d/1EtSDY63ddxCvep4i0b7Gg3Uf7SDOQwgrUw9uqe8eJKY/edit?usp=sharing" target="_blank">Open in New Tab ↗</a>
+                        </div>
+                        <iframe src="https://docs.google.com/spreadsheets/d/1EtSDY63ddxCvep4i0b7Gg3Uf7SDOQwgrUw9uqe8eJKY/edit?rm=minimal&embedded=true" loading="lazy"></iframe>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title"><span class="ico">🤝</span> Group Loan EMI Recovery</div>
+                    <div class="btn-grid">
+                        <a href="https://forms.gle/6HqmSi5iee3fU2is6" target="_blank" class="act-btn">📝 Group EMI Form</a>
+                    </div>
+                    <div class="section-label">Group EMI List</div>
+                    <div class="iframe-wrap">
+                        <div class="iframe-toolbar">
+                            <span>📋 Group EMI List</span>
+                            <a href="https://docs.google.com/spreadsheets/d/1lXU2fu5Pwfl1pqZmRP-Az8ydPIxxNZX-jjPv8aascnM/edit?usp=sharing" target="_blank">Open in New Tab ↗</a>
+                        </div>
+                        <iframe src="https://docs.google.com/spreadsheets/d/1lXU2fu5Pwfl1pqZmRP-Az8ydPIxxNZX-jjPv8aascnM/edit?rm=minimal&embedded=true" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ════════════════════════════════════════════════════
+                 CALCULATOR
+            ════════════════════════════════════════════════════ -->
+            <div id="sec-calculator" class="section">
+                <div class="page-title">🧮 <span>Financial</span> Calculator</div>
+
+                <!-- Tabs -->
+                <div class="calc-tabs">
+                    <button class="calc-tab active" onclick="switchCalc('loan')">🏦 Loan (Flat Interest)</button>
+                    <button class="calc-tab" onclick="switchCalc('daily-contrib')">☀️ Daily Contribution</button>
+                    <button class="calc-tab" onclick="switchCalc('monthly-contrib')">📆 Monthly Contribution</button>
+                    <button class="calc-tab" onclick="switchCalc('onetime-contrib')">💎 One Time Contribution</button>
+                </div>
+
+                <!-- ── LOAN CALCULATOR ── -->
+                <div id="calc-loan" class="calc-panel active">
+                    <div class="card">
+                        <div class="card-title"><span class="ico">🏦</span> Loan Calculator – Flat Rate Interest</div>
+                        <div class="calc-grid">
+                            <div>
+                                <div class="form-row">
+                                    <label class="form-lbl">Loan Amount (₹)</label>
+                                    <input type="number" id="loanAmount" class="form-inp" placeholder="e.g. 50000" oninput="calcLoan()">
+                                </div>
+                                <div class="form-row">
+                                    <label class="form-lbl">Annual Interest Rate (%)</label>
+                                    <input type="number" id="loanRate" class="form-inp" placeholder="e.g. 18" value="18" oninput="calcLoan()">
+                                </div>
+                                <div class="form-row">
+                                    <label class="form-lbl">Tenure</label>
+                                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                                        <input type="number" id="loanTenure" class="form-inp" placeholder="Duration" oninput="calcLoan()">
+                                        <select id="loanTenureUnit" class="form-sel" onchange="calcLoan()">
+                                            <option value="months">Months</option>
+                                            <option value="years">Years</option>
+                                            <option value="days">Days</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <label class="form-lbl">EMI Frequency</label>
+                                    <select id="loanEmiFreq" class="form-sel" onchange="calcLoan()">
+                                        <option value="monthly">Monthly</option>
+                                        <option value="daily">Daily</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="result-box" id="loanResult">
+                                <div class="result-title">📊 Loan Summary</div>
+                                <div class="result-row"><span class="r-lbl">Principal</span><span class="r-val" id="r-principal">₹ 0</span></div>
+                                <div class="result-row"><span class="r-lbl">Total Interest</span><span class="r-val" id="r-interest">₹ 0</span></div>
+                                <div class="result-row"><span class="r-lbl">Total Payable</span><span class="r-val" id="r-total">₹ 0</span></div>
+                                <div class="result-row"><span class="r-lbl">Tenure</span><span class="r-val" id="r-tenure">—</span></div>
+                                <div class="result-highlight">
+                                    <span class="rh-lbl" id="r-emi-lbl">Monthly EMI</span>
+                                    <span class="rh-val" id="r-emi">₹ 0</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="loanScheduleWrap" style="display:none">
+                            <div class="section-label">📋 Repayment Schedule</div>
+                            <div class="schedule-wrap">
+                                <table class="schedule-table" id="loanSchedule">
+                                    <thead><tr><th>#</th><th>Period</th><th>EMI</th><th>Principal</th><th>Interest</th><th>Balance</th></tr></thead>
+                                    <tbody id="loanScheduleBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ── DAILY CONTRIBUTION ── -->
+                <div id="calc-daily-contrib" class="calc-panel">
+                    <div class="card">
+                        <div class="card-title"><span class="ico">☀️</span> Daily Contribution Calculator</div>
+                        <div style="background:var(--orange-light); border-radius:10px; padding:14px; margin-bottom:16px; font-size:13px; color:var(--orange-dark); font-weight:600; border-left:4px solid var(--orange);">
+                            ℹ️ Fixed Daily Contribution Rate: <strong>₹11.50 per day</strong>
+                        </div>
+                        <div class="calc-grid">
+                            <div>
+                                <div class="form-row">
+                                    <label class="form-lbl">Number of Days</label>
+                                    <input type="number" id="dailyDays" class="form-inp" placeholder="e.g. 30" oninput="calcDailyContrib()">
+                                </div>
+                                <div class="form-row">
+                                    <label class="form-lbl">Or Select Month</label>
+                                    <select class="form-sel" onchange="selectDailyMonth(this.value)">
+                                        <option value="">— Select Month —</option>
+                                        <option value="28">February (28 days)</option>
+                                        <option value="30">30-Day Month</option>
+                                        <option value="31">31-Day Month</option>
+                                        <option value="365">Full Year (365 days)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="result-box">
+                                <div class="result-title">☀️ Daily Contribution Summary</div>
+                                <div class="result-row"><span class="r-lbl">Daily Rate</span><span class="r-val">₹ 11.50</span></div>
+                                <div class="result-row"><span class="r-lbl">Number of Days</span><span class="r-val" id="dc-days">—</span></div>
+                                <div class="result-highlight">
+                                    <span class="rh-lbl">Total Contribution</span>
+                                    <span class="rh-val" id="dc-total">₹ 0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ── MONTHLY CONTRIBUTION ── -->
+                <div id="calc-monthly-contrib" class="calc-panel">
+                    <div class="card">
+                        <div class="card-title"><span class="ico">📆</span> Monthly Contribution Calculator</div>
+                        <div style="background:var(--orange-light); border-radius:10px; padding:14px; margin-bottom:16px; font-size:13px; border-left:4px solid var(--orange);">
+                            <strong style="color:var(--navy)">Interest Rates:</strong>
+                            <span style="color:var(--text)"> 1 Year = <strong>9%</strong> &nbsp;|&nbsp; 2 Years = <strong>11%</strong> &nbsp;|&nbsp; 3 Years = <strong>14%</strong></span>
+                        </div>
+                        <div class="calc-grid">
+                            <div>
+                                <div class="form-row">
+                                    <label class="form-lbl">Monthly Amount (₹)</label>
+                                    <input type="number" id="mc-amount" class="form-inp" placeholder="e.g. 1000" oninput="calcMonthlyContrib()">
+                                </div>
+                                <div class="form-row">
+                                    <label class="form-lbl">Plan Duration</label>
+                                    <select id="mc-plan" class="form-sel" onchange="calcMonthlyContrib()">
+                                        <option value="1">1 Year – 9% p.a.</option>
+                                        <option value="2">2 Years – 11% p.a.</option>
+                                        <option value="3">3 Years – 14% p.a.</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="result-box">
+                                <div class="result-title">📆 Monthly Contribution Summary</div>
+                                <div class="result-row"><span class="r-lbl">Monthly Amount</span><span class="r-val" id="mc-r-monthly">₹ 0</span></div>
+                                <div class="result-row"><span class="r-lbl">Duration</span><span class="r-val" id="mc-r-dur">—</span></div>
+                                <div class="result-row"><span class="r-lbl">Rate (p.a.)</span><span class="r-val" id="mc-r-rate">—</span></div>
+                                <div class="result-row"><span class="r-lbl">Total Deposited</span><span class="r-val" id="mc-r-dep">₹ 0</span></div>
+                                <div class="result-row"><span class="r-lbl">Total Interest</span><span class="r-val" id="mc-r-int">₹ 0</span></div>
+                                <div class="result-highlight">
+                                    <span class="rh-lbl">Maturity Amount</span>
+                                    <span class="rh-val" id="mc-r-mat">₹ 0</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="margin-top:4px">
+                            <div class="section-label">📋 Yearly Breakdown</div>
+                            <div class="schedule-wrap" style="max-height:220px">
+                                <table class="schedule-table">
+                                    <thead><tr><th>Year</th><th>Monthly</th><th>Deposited</th><th>Interest</th><th>Total</th></tr></thead>
+                                    <tbody id="mc-schedule"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ── ONE TIME CONTRIBUTION ── -->
+                <div id="calc-onetime-contrib" class="calc-panel">
+                    <div class="card">
+                        <div class="card-title"><span class="ico">💎</span> One Time Contribution Calculator</div>
+                        <div style="background:var(--orange-light); border-radius:10px; padding:14px; margin-bottom:16px; font-size:13px; border-left:4px solid var(--orange);">
+                            <strong style="color:var(--navy)">Interest Rates:</strong>
+                            <span style="color:var(--text)"> 1 Year = <strong>9%</strong> &nbsp;|&nbsp; 2 Years = <strong>11%</strong> &nbsp;|&nbsp; 3 Years = <strong>14%</strong></span>
+                        </div>
+                        <div class="calc-grid">
+                            <div>
+                                <div class="form-row">
+                                    <label class="form-lbl">One Time Amount (₹)</label>
+                                    <input type="number" id="ot-amount" class="form-inp" placeholder="e.g. 10000" oninput="calcOneTime()">
+                                </div>
+                                <div class="form-row">
+                                    <label class="form-lbl">Plan Duration</label>
+                                    <select id="ot-plan" class="form-sel" onchange="calcOneTime()">
+                                        <option value="1">1 Year – 9% p.a.</option>
+                                        <option value="2">2 Years – 11% p.a.</option>
+                                        <option value="3">3 Years – 14% p.a.</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="result-box">
+                                <div class="result-title">💎 One Time Contribution Summary</div>
+                                <div class="result-row"><span class="r-lbl">Principal</span><span class="r-val" id="ot-r-principal">₹ 0</span></div>
+                                <div class="result-row"><span class="r-lbl">Duration</span><span class="r-val" id="ot-r-dur">—</span></div>
+                                <div class="result-row"><span class="r-lbl">Rate (p.a.)</span><span class="r-val" id="ot-r-rate">—</span></div>
+                                <div class="result-row"><span class="r-lbl">Total Interest</span><span class="r-val" id="ot-r-int">₹ 0</span></div>
+                                <div class="result-highlight">
+                                    <span class="rh-lbl">Maturity Amount</span>
+                                    <span class="rh-val" id="ot-r-mat">₹ 0</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="margin-top:4px">
+                            <div class="section-label">📋 Yearly Growth</div>
+                            <div class="schedule-wrap" style="max-height:200px">
+                                <table class="schedule-table">
+                                    <thead><tr><th>Year</th><th>Opening</th><th>Interest</span></th><th>Closing</th></tr></thead>
+                                    <tbody id="ot-schedule"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- /calculator section -->
+
+            <!-- ════════════════════════════════════════════════════
+                 JOURNAL ENTRY
+            ════════════════════════════════════════════════════ -->
+            <div id="sec-journal" class="section">
+                <div class="page-title">📒 <span>Journal</span> Entry</div>
+
+                <div class="card">
+                    <div class="card-title"><span class="ico">✏️</span> New Journal Entry</div>
+
+                    <div class="je-form">
+                        <div class="form-row">
+                            <label class="form-lbl">Date</label>
+                            <input type="date" id="je-date" class="form-inp">
+                        </div>
+                        <div class="form-row">
+                            <label class="form-lbl">Voucher No.</label>
+                            <input type="text" id="je-voucher" class="form-inp" placeholder="e.g. JV-001" readonly>
+                        </div>
+                        <div class="form-row">
+                            <label class="form-lbl">Transaction Type</label>
+                            <select id="je-type" class="form-sel" onchange="jeTypeChange()">
+                                <option value="">— Select Type —</option>
+                                <optgroup label="Contribution">
+                                    <option value="daily-contrib">Daily Contribution Receipt</option>
+                                    <option value="monthly-contrib">Monthly Contribution Receipt</option>
+                                    <option value="onetime-contrib">One Time Contribution Receipt</option>
+                                </optgroup>
+                                <optgroup label="Loan">
+                                    <option value="loan-disburse">Loan Disbursement</option>
+                                    <option value="loan-emi">Loan EMI Receipt</option>
+                                </optgroup>
+                                <optgroup label="Others">
+                                    <option value="expense">Expense</option>
+                                    <option value="custom">Custom Entry</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <label class="form-lbl">Member Name</label>
+                            <input type="text" id="je-member" class="form-inp" placeholder="Member Name">
+                        </div>
+                        <div class="form-row">
+                            <label class="form-lbl">Amount (₹)</label>
+                            <input type="number" id="je-amount" class="form-inp" placeholder="0.00" oninput="updateJePreview()">
+                        </div>
+                        <div class="form-row">
+                            <label class="form-lbl">Narration</label>
+                            <input type="text" id="je-narration" class="form-inp" placeholder="Brief description..." oninput="updateJePreview()">
+                        </div>
+
+                        <!-- Custom Entry Fields -->
+                        <div class="form-row" id="je-debit-row" style="display:none">
+                            <label class="form-lbl">Debit Account</label>
+                            <input type="text" id="je-debit" class="form-inp" placeholder="e.g. Cash A/c">
+                        </div>
+                        <div class="form-row" id="je-credit-row" style="display:none">
+                            <label class="form-lbl">Credit Account</label>
+                            <input type="text" id="je-credit" class="form-inp" placeholder="e.g. Member A/c">
+                        </div>
+                    </div>
+
+                    <!-- Journal Preview -->
+                    <div class="section-label">📋 Journal Entry Preview</div>
+                    <div class="je-table-wrap">
+                        <table class="je-table">
+                            <thead>
+                                <tr>
+                                    <th>Account</th>
+                                    <th>Dr / Cr</th>
+                                    <th style="text-align:right">Debit (₹)</th>
+                                    <th style="text-align:right">Credit (₹)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="je-preview-body">
+                                <tr><td colspan="4" style="text-align:center;color:#aaa;padding:20px">Select type and fill details to preview entry</td></tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="2">Total</td>
+                                    <td style="text-align:right" id="je-total-dr">₹ 0.00</td>
+                                    <td style="text-align:right" id="je-total-cr">₹ 0.00</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                    <div class="je-actions">
+                        <button class="btn-primary" onclick="saveJournalEntry()">✅ Save Entry</button>
+                        <button class="btn-secondary" onclick="clearJeForm()">🗑️ Clear</button>
+                        <button class="btn-secondary" onclick="window.print()">🖨️ Print</button>
+                    </div>
+
+                    <div id="je-alert" class="alert"></div>
+                </div>
+
+                <!-- ── Saved Journal Log ── -->
+                <div class="card">
+                    <div class="card-title"><span class="ico">📋</span> Journal Entry Log</div>
+                    <div id="je-log" class="je-log">
+                        <div style="text-align:center;color:#aaa;padding:20px;font-size:14px">No entries saved yet.</div>
+                    </div>
+                </div>
+            </div><!-- /journal -->
+
+        </div><!-- /main-content -->
+    </div><!-- /layout -->
+</div><!-- /dashboard -->
+
+<script>
+// ═══════════════════════════════════════════════════
+//  AUTH
+// ═══════════════════════════════════════════════════
+const CREDENTIALS = { 'EMP0000':'SFK@1234' };
+
+function handleLogin(){
+    const uid = document.getElementById('userId').value.trim();
+    const pwd = document.getElementById('password').value;
+    const alert = document.getElementById('loginAlert');
+    if(CREDENTIALS[uid] && CREDENTIALS[uid]===pwd){
+        document.getElementById('loginPage').style.display='none';
+        document.getElementById('dashboard').classList.add('show');
+        startClock();
+        initJournal();
+        loadDashboardStats();
+    } else {
+        alert.textContent='Invalid credentials. Please try again.';
+        alert.classList.add('show');
+        setTimeout(()=>alert.classList.remove('show'),3000);
+    }
+}
+
+function logout(){
+    document.getElementById('loginPage').style.display='flex';
+    document.getElementById('dashboard').classList.remove('show');
+    document.getElementById('userId').value='';
+    document.getElementById('password').value='';
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+    ['userId','password'].forEach(id=>{
+        document.getElementById(id).addEventListener('keydown',e=>{
+            if(e.key==='Enter') handleLogin();
+        });
+    });
+    // Set today's date in journal
+    document.getElementById('je-date').valueAsDate = new Date();
+});
+
+// ═══════════════════════════════════════════════════
+//  CLOCK
+// ═══════════════════════════════════════════════════
+function startClock(){
+    const el = document.getElementById('clock');
+    setInterval(()=>{
+        el.textContent = new Date().toLocaleTimeString('en-IN');
+    },1000);
+}
+
+// ═══════════════════════════════════════════════════
+//  GOOGLE SHEETS LIVE DATA
+// ═══════════════════════════════════════════════════
+
+// Sheet IDs from the portal
+const SHEETS = {
+    members:      '1UVRuDI-23Pdck0FT-PE8rZhFMzaxsRzRuSmvrMauK-c',
+    contribution: '1WIVfbyxnSMcIPWRUMmUl7CWboYD_iD9igA5SGTxmr8w',
+    personalLoan: '1Q9RLPHV3VmcFYhaKerOxVQQ6lV5DpNc5J3XBLcDgBfA',
+    dailyEMI:     '1t6ndt73IxZj-n2wQjNkkOOr3ccgtWeTu1VYzMyns3G8',
+    groupLoan:    '1Av13On4HZbp_BD1Zv7LLGLW76iq94C19XyKtlT92Bqo',
+    dailyLoan:    '1OAj7MzX2duBvC5L-iYWtQELYkIMK9Zev0bIvGN_CWWU',
+    monthlyEMI:   '1EtSDY63ddxCvep4i0b7Gg3Uf7SDOQwgrUw9uqe8eJKY',
+};
+
+// Fetch row count from Google Sheets JSON API (requires sheet to be publicly shared)
+async function fetchSheetRowCount(sheetId, sheetName='Sheet1') {
+    const url = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(sheetName)}&tq=${encodeURIComponent('SELECT COUNT(A) WHERE A IS NOT NULL')}`;
+    try {
+        const res = await fetch(url, {mode:'cors'});
+        const text = await res.text();
+        // Parse the JSONP response
+        const json = JSON.parse(text.substring(text.indexOf('{'), text.lastIndexOf('}')+1));
+        const rows = json?.table?.rows;
+        if(rows && rows.length > 0 && rows[0].c && rows[0].c[0]) {
+            return rows[0].c[0].v || 0;
+        }
+        return 0;
+    } catch(e) {
+        // Fallback: fetch all rows and count
+        return fetchRowCountFallback(sheetId, sheetName);
+    }
+}
+
+// Fallback: count non-empty rows from full sheet data
+async function fetchRowCountFallback(sheetId, sheetName='Sheet1') {
+    const url = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(sheetName)}`;
+    try {
+        const res = await fetch(url, {mode:'cors'});
+        const text = await res.text();
+        const json = JSON.parse(text.substring(text.indexOf('{'), text.lastIndexOf('}')+1));
+        const rows = json?.table?.rows || [];
+        // Count rows where first column has a value (skip header)
+        const dataRows = rows.filter(r => r.c && r.c[0] && r.c[0].v !== null && r.c[0].v !== '');
+        return dataRows.length > 0 ? dataRows.length : rows.length;
+    } catch(e) {
+        return null; // Signal failure
+    }
+}
+
+function setStatCard(valId, subId, cardId, value, subText, isError=false) {
+    const valEl = document.getElementById(valId);
+    const subEl = document.getElementById(subId);
+    const cardEl = document.getElementById(cardId);
+    if(value !== null && value !== undefined) {
+        valEl.textContent = value;
+        if(subEl && subText) {
+            subEl.textContent = subText;
+            subEl.style.color = isError ? '#ef4444' : 'var(--success)';
+        }
+        if(cardEl && isError) cardEl.style.borderBottomColor = '#ef4444';
+    } else {
+        valEl.innerHTML = '<span style="font-size:14px;color:#ef4444">⚠ Error</span>';
+        if(subEl) { subEl.textContent = 'Sheet public nahi hai'; subEl.style.color='#ef4444'; }
+        if(cardEl) cardEl.style.borderBottomColor = '#ef4444';
+    }
+}
+
+async function loadDashboardStats() {
+    // Reset to loading state
+    ['sv-members','sv-contrib','sv-loans','sv-emi'].forEach(id=>{
+        document.getElementById(id).innerHTML = '<span class="stat-loading"></span>';
+    });
+    ['ss-members','ss-contrib','ss-loans','ss-emi'].forEach(id=>{
+        const el = document.getElementById(id);
+        if(el) el.textContent = '';
+    });
+    ['sc-members','sc-contrib','sc-loans','sc-emi'].forEach(id=>{
+        const el = document.getElementById(id);
+        if(el) el.style.borderBottomColor = 'var(--orange)';
+    });
+
+    const banner = document.getElementById('stats-banner');
+    const bannerText = document.getElementById('stats-banner-text');
+    const spinner = document.getElementById('stats-spinner');
+    banner.style.display='flex';
+    bannerText.textContent = 'Sheets se live data fetch ho raha hai...';
+    spinner.style.animation = 'spin 1s linear infinite';
+
+    // Fetch all in parallel
+    const [memberCount, contribCount, loanCount, emiCount] = await Promise.all([
+        fetchSheetRowCount(SHEETS.members),
+        fetchSheetRowCount(SHEETS.contribution),
+        fetchSheetRowCount(SHEETS.personalLoan),
+        fetchSheetRowCount(SHEETS.dailyEMI),
+    ]);
+
+    const now = new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+
+    setStatCard('sv-members','ss-members','sc-members',
+        memberCount !== null ? memberCount : null,
+        memberCount !== null ? '✓ Live • '+now : null,
+        memberCount === null);
+
+    setStatCard('sv-contrib','ss-contrib','sc-contrib',
+        contribCount !== null ? contribCount : null,
+        contribCount !== null ? '✓ Live • '+now : null,
+        contribCount === null);
+
+    setStatCard('sv-loans','ss-loans','sc-loans',
+        loanCount !== null ? loanCount : null,
+        loanCount !== null ? '✓ Live • '+now : null,
+        loanCount === null);
+
+    setStatCard('sv-emi','ss-emi','sc-emi',
+        emiCount !== null ? emiCount : null,
+        emiCount !== null ? '✓ Live • '+now : null,
+        emiCount === null);
+
+    // Update banner
+    spinner.style.animation = 'none';
+    const allOk = [memberCount,contribCount,loanCount,emiCount].every(v=>v!==null);
+    if(allOk){
+        banner.style.background='#dcfce7';
+        banner.style.borderColor='#22c55e';
+        banner.style.color='#166534';
+        spinner.textContent='✅';
+        bannerText.textContent = 'Data successfully load hua! Last updated: '+now;
+        setTimeout(()=>{ banner.style.display='none'; },4000);
+    } else {
+        banner.style.background='#fef9c3';
+        banner.style.borderColor='#ca8a04';
+        banner.style.color='#854d0e';
+        spinner.textContent='⚠️';
+        bannerText.textContent = 'Kuch sheets se data nahi aaya. Sheet "Anyone with link can view" par set karein.';
+    }
+}
+
+// ═══════════════════════════════════════════════════
+//  NAVIGATION
+// ═══════════════════════════════════════════════════
+function showSection(id){
+    document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+    document.getElementById('sec-'+id).classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(n=>{
+        if(n.getAttribute('onclick')===`showSection('${id}')`) n.classList.add('active');
+    });
+    if(window.innerWidth<=768) document.getElementById('sidebar').classList.remove('open');
+}
+
+function toggleSidebar(){
+    document.getElementById('sidebar').classList.toggle('open');
+}
+function closeSidebarOnMobile(){
+    if(window.innerWidth<=768) document.getElementById('sidebar').classList.remove('open');
+}
+
+// ═══════════════════════════════════════════════════
+//  CALCULATOR TABS
+// ═══════════════════════════════════════════════════
+function switchCalc(id){
+    document.querySelectorAll('.calc-panel').forEach(p=>p.classList.remove('active'));
+    document.querySelectorAll('.calc-tab').forEach(t=>t.classList.remove('active'));
+    document.getElementById('calc-'+id).classList.add('active');
+    event.target.classList.add('active');
+}
+
+// ═══════════════════════════════════════════════════
+//  LOAN CALCULATOR (Flat Rate)
+// ═══════════════════════════════════════════════════
+function fmt(n){ return '₹ '+Number(n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+
+function calcLoan(){
+    const principal = parseFloat(document.getElementById('loanAmount').value)||0;
+    const rate = parseFloat(document.getElementById('loanRate').value)||0;
+    const tenure = parseFloat(document.getElementById('loanTenure').value)||0;
+    const tenureUnit = document.getElementById('loanTenureUnit').value;
+    const freq = document.getElementById('loanEmiFreq').value;
+
+    if(principal<=0||rate<=0||tenure<=0) return;
+
+    // Convert tenure to months/days
+    let totalMonths, totalDays;
+    if(tenureUnit==='years'){ totalMonths=tenure*12; totalDays=tenure*365; }
+    else if(tenureUnit==='months'){ totalMonths=tenure; totalDays=tenure*30; }
+    else { totalDays=tenure; totalMonths=tenure/30; }
+
+    let totalInterest, emi, periods, periodLabel;
+
+    if(freq==='monthly'){
+        // Flat rate monthly: interest = principal * (rate/100) * (months/12)
+        totalInterest = principal * (rate/100) * (totalMonths/12);
+        periods = Math.ceil(totalMonths);
+        emi = (principal + totalInterest) / periods;
+        periodLabel = 'Month';
+    } else {
+        // Flat rate daily
+        totalInterest = principal * (rate/100) * (totalDays/365);
+        periods = Math.ceil(totalDays);
+        emi = (principal + totalInterest) / periods;
+        periodLabel = 'Day';
+    }
+
+    const totalPayable = principal + totalInterest;
+
+    document.getElementById('r-principal').textContent = fmt(principal);
+    document.getElementById('r-interest').textContent = fmt(totalInterest);
+    document.getElementById('r-total').textContent = fmt(totalPayable);
+    document.getElementById('r-tenure').textContent = tenure+' '+tenureUnit;
+    document.getElementById('r-emi-lbl').textContent = freq==='monthly'?'Monthly EMI':'Daily EMI';
+    document.getElementById('r-emi').textContent = fmt(emi);
+
+    // Schedule
+    const tbody = document.getElementById('loanScheduleBody');
+    tbody.innerHTML='';
+    let balance = principal;
+    const principalPerPeriod = principal/periods;
+    const interestPerPeriod = totalInterest/periods;
+
+    for(let i=1;i<=periods;i++){
+        balance -= principalPerPeriod;
+        const tr=document.createElement('tr');
+        tr.innerHTML=`<td>${i}</td><td>${periodLabel} ${i}</td><td>₹${emi.toFixed(2)}</td><td>₹${principalPerPeriod.toFixed(2)}</td><td>₹${interestPerPeriod.toFixed(2)}</td><td>₹${Math.max(0,balance).toFixed(2)}</td>`;
+        tbody.appendChild(tr);
+    }
+    document.getElementById('loanScheduleWrap').style.display='block';
+}
+
+// ═══════════════════════════════════════════════════
+//  DAILY CONTRIBUTION
+// ═══════════════════════════════════════════════════
+const DAILY_RATE = 11.50;
+
+function calcDailyContrib(){
+    const days = parseFloat(document.getElementById('dailyDays').value)||0;
+    document.getElementById('dc-days').textContent = days>0?days+' days':'—';
+    document.getElementById('dc-total').textContent = days>0?fmt(days*DAILY_RATE):'₹ 0';
+}
+
+function selectDailyMonth(val){
+    if(!val) return;
+    document.getElementById('dailyDays').value = val;
+    calcDailyContrib();
+}
+
+// ═══════════════════════════════════════════════════
+//  MONTHLY CONTRIBUTION
+// ═══════════════════════════════════════════════════
+const MC_RATES = {1:9, 2:11, 3:14};
+
+function calcMonthlyContrib(){
+    const monthly = parseFloat(document.getElementById('mc-amount').value)||0;
+    const years = parseInt(document.getElementById('mc-plan').value)||1;
+    const rate = MC_RATES[years];
+
+    const totalMonths = years*12;
+    const totalDeposited = monthly*totalMonths;
+    // Simple interest on average balance (approximation for RD-style)
+    // Using: Interest = monthly * n*(n+1)/2 * r/(12*100)
+    const n = totalMonths;
+    const totalInterest = monthly * n*(n+1)/2 * (rate/100)/12;
+    const maturity = totalDeposited + totalInterest;
+
+    document.getElementById('mc-r-monthly').textContent = fmt(monthly);
+    document.getElementById('mc-r-dur').textContent = years+' Year'+(years>1?'s':'');
+    document.getElementById('mc-r-rate').textContent = rate+'% p.a.';
+    document.getElementById('mc-r-dep').textContent = fmt(totalDeposited);
+    document.getElementById('mc-r-int').textContent = fmt(totalInterest);
+    document.getElementById('mc-r-mat').textContent = fmt(maturity);
+
+    // Yearly schedule
+    const tbody = document.getElementById('mc-schedule');
+    tbody.innerHTML='';
+    let cumDeposited=0, cumInterest=0;
+    for(let y=1;y<=years;y++){
+        const mn = y*12;
+        const prevMn = (y-1)*12;
+        const yearDeposited = monthly*12;
+        const cumIntY = monthly * mn*(mn+1)/2 * (rate/100)/12;
+        const cumIntPrev = monthly * prevMn*(prevMn+1)/2 * (rate/100)/12;
+        const yearInterest = cumIntY - cumIntPrev;
+        cumDeposited+=yearDeposited;
+        cumInterest+=yearInterest;
+        const tr=document.createElement('tr');
+        tr.innerHTML=`<td>Year ${y}</td><td>${fmt(monthly)}</td><td>${fmt(yearDeposited)}</td><td>${fmt(yearInterest)}</td><td><strong>${fmt(cumDeposited+cumInterest)}</strong></td>`;
+        tbody.appendChild(tr);
+    }
+}
+
+// ═══════════════════════════════════════════════════
+//  ONE TIME CONTRIBUTION
+// ═══════════════════════════════════════════════════
+function calcOneTime(){
+    const principal = parseFloat(document.getElementById('ot-amount').value)||0;
+    const years = parseInt(document.getElementById('ot-plan').value)||1;
+    const rate = MC_RATES[years];
+    const totalInterest = principal * (rate/100) * years;
+    const maturity = principal + totalInterest;
+
+    document.getElementById('ot-r-principal').textContent = fmt(principal);
+    document.getElementById('ot-r-dur').textContent = years+' Year'+(years>1?'s':'');
+    document.getElementById('ot-r-rate').textContent = rate+'% p.a.';
+    document.getElementById('ot-r-int').textContent = fmt(totalInterest);
+    document.getElementById('ot-r-mat').textContent = fmt(maturity);
+
+    // Yearly growth
+    const tbody = document.getElementById('ot-schedule');
+    tbody.innerHTML='';
+    let opening = principal;
+    for(let y=1;y<=years;y++){
+        const interest = principal*(rate/100);
+        const closing = opening + interest;
+        const tr=document.createElement('tr');
+        tr.innerHTML=`<td>Year ${y}</td><td>${fmt(opening)}</td><td>${fmt(interest)}</td><td><strong>${fmt(closing)}</strong></td>`;
+        tbody.appendChild(tr);
+        opening = closing;
+    }
+}
+
+// ═══════════════════════════════════════════════════
+//  JOURNAL ENTRY
+// ═══════════════════════════════════════════════════
+let jeEntries = [];
+let jeCounter = 1;
+
+function initJournal(){
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('je-date').value = today;
+    document.getElementById('je-voucher').value = 'JV-'+String(jeCounter).padStart(3,'0');
+}
+
+// Journal type templates
+const JE_TEMPLATES = {
+    'daily-contrib':{
+        debit:'Cash A/c',
+        credit:'Daily Contribution A/c',
+        narration:'Being daily contribution received @ ₹11.50 per day'
+    },
+    'monthly-contrib':{
+        debit:'Cash A/c',
+        credit:'Monthly Contribution A/c',
+        narration:'Being monthly contribution received'
+    },
+    'onetime-contrib':{
+        debit:'Cash A/c',
+        credit:'One Time Contribution A/c',
+        narration:'Being one time contribution received'
+    },
+    'loan-disburse':{
+        debit:'Loan A/c (Member)',
+        credit:'Cash A/c',
+        narration:'Being loan disbursed to member'
+    },
+    'loan-emi':{
+        debit:'Cash A/c',
+        credit:'Loan Recovery A/c',
+        narration:'Being EMI received against loan'
+    },
+    'expense':{
+        debit:'Expense A/c',
+        credit:'Cash A/c',
+        narration:'Being expense paid'
+    },
+    'custom':{
+        debit:'',
+        credit:'',
+        narration:''
+    }
+};
+
+function jeTypeChange(){
+    const type = document.getElementById('je-type').value;
+    const isCustom = type==='custom';
+    document.getElementById('je-debit-row').style.display = isCustom?'block':'none';
+    document.getElementById('je-credit-row').style.display = isCustom?'block':'none';
+    if(type && JE_TEMPLATES[type]){
+        const t = JE_TEMPLATES[type];
+        if(!isCustom){
+            document.getElementById('je-narration').value = t.narration;
+        }
+        if(type==='daily-contrib'){
+            document.getElementById('je-amount').value = 11.50;
+        }
+    }
+    updateJePreview();
+}
+
+function updateJePreview(){
+    const type = document.getElementById('je-type').value;
+    const amount = parseFloat(document.getElementById('je-amount').value)||0;
+    const member = document.getElementById('je-member').value||'Member';
+    const narration = document.getElementById('je-narration').value||'—';
+    const isCustom = type==='custom';
+    const tbody = document.getElementById('je-preview-body');
+
+    if(!type || !amount){
+        tbody.innerHTML='<tr><td colspan="4" style="text-align:center;color:#aaa;padding:20px">Fill in the details to preview entry</td></tr>';
+        document.getElementById('je-total-dr').textContent='₹ 0.00';
+        document.getElementById('je-total-cr').textContent='₹ 0.00';
+        return;
+    }
+
+    let debitAcc, creditAcc;
+    if(isCustom){
+        debitAcc = document.getElementById('je-debit').value||'Debit A/c';
+        creditAcc = document.getElementById('je-credit').value||'Credit A/c';
+    } else {
+        const t = JE_TEMPLATES[type];
+        debitAcc = t.debit;
+        creditAcc = t.credit;
+    }
+
+    const af = amount.toFixed(2);
+    tbody.innerHTML=`
+        <tr class="debit">
+            <td><strong>${debitAcc}</strong><br><small style="color:#888">${narration} – ${member}</small></td>
+            <td><span class="badge-dr">Dr</span></td>
+            <td style="text-align:right"><strong>₹ ${af}</strong></td>
+            <td style="text-align:right">—</td>
+        </tr>
+        <tr class="credit">
+            <td>&nbsp;&nbsp;&nbsp;<strong>${creditAcc}</strong></td>
+            <td><span class="badge-cr">Cr</span></td>
+            <td style="text-align:right">—</td>
+            <td style="text-align:right"><strong>₹ ${af}</strong></td>
+        </tr>`;
+
+    document.getElementById('je-total-dr').textContent='₹ '+af;
+    document.getElementById('je-total-cr').textContent='₹ '+af;
+}
+
+function saveJournalEntry(){
+    const type = document.getElementById('je-type').value;
+    const amount = parseFloat(document.getElementById('je-amount').value)||0;
+    const date = document.getElementById('je-date').value;
+    const member = document.getElementById('je-member').value;
+    const narration = document.getElementById('je-narration').value;
+    const voucher = document.getElementById('je-voucher').value;
+
+    if(!type||!amount||!date){
+        showJeAlert('Please fill all required fields.','error'); return;
+    }
+
+    const isCustom = type==='custom';
+    let debitAcc, creditAcc;
+    if(isCustom){
+        debitAcc = document.getElementById('je-debit').value||'Debit A/c';
+        creditAcc = document.getElementById('je-credit').value||'Credit A/c';
+    } else {
+        const t = JE_TEMPLATES[type];
+        debitAcc = t.debit; creditAcc = t.credit;
+    }
+
+    const entry = {id:voucher, date, type, member, amount, narration, debitAcc, creditAcc};
+    jeEntries.unshift(entry);
+    renderJeLog();
+    jeCounter++;
+    initJournal();
+    clearJeForm();
+    showJeAlert('Entry saved successfully! Voucher: '+voucher,'success');
+}
+
+function renderJeLog(){
+    const container = document.getElementById('je-log');
+    if(!jeEntries.length){
+        container.innerHTML='<div style="text-align:center;color:#aaa;padding:20px;font-size:14px">No entries saved yet.</div>';
+        return;
+    }
+    container.innerHTML = jeEntries.map(e=>`
+        <div class="je-log-entry">
+            <div class="je-log-header">
+                <span class="je-log-id">${e.id}</span>
+                <span class="je-log-date">${formatDate(e.date)}</span>
+            </div>
+            <div class="je-log-desc">${e.narration||'—'}</div>
+            <table style="width:100%;font-size:13px;border-collapse:collapse">
+                <tr style="background:#f8faff">
+                    <td style="padding:6px 10px;color:#333"><strong>${e.debitAcc}</strong></td>
+                    <td style="padding:6px 10px"><span class="badge-dr">Dr</span></td>
+                    <td style="padding:6px 10px;text-align:right;font-weight:700">₹ ${e.amount.toFixed(2)}</td>
+                    <td style="padding:6px 10px;text-align:right">—</td>
+                </tr>
+                <tr>
+                    <td style="padding:6px 10px 6px 24px;color:#333"><strong>${e.creditAcc}</strong></td>
+                    <td style="padding:6px 10px"><span class="badge-cr">Cr</span></td>
+                    <td style="padding:6px 10px;text-align:right">—</td>
+                    <td style="padding:6px 10px;text-align:right;font-weight:700">₹ ${e.amount.toFixed(2)}</td>
+                </tr>
+            </table>
+            ${e.member?'<div style="margin-top:6px;font-size:12px;color:#888">Member: '+e.member+'</div>':''}
+        </div>`).join('');
+}
+
+function clearJeForm(){
+    document.getElementById('je-type').value='';
+    document.getElementById('je-member').value='';
+    document.getElementById('je-amount').value='';
+    document.getElementById('je-narration').value='';
+    document.getElementById('je-debit').value='';
+    document.getElementById('je-credit').value='';
+    document.getElementById('je-debit-row').style.display='none';
+    document.getElementById('je-credit-row').style.display='none';
+    updateJePreview();
+}
+
+function showJeAlert(msg, type='success'){
+    const el = document.getElementById('je-alert');
+    el.textContent=msg;
+    el.className='alert show alert-'+type;
+    setTimeout(()=>el.classList.remove('show'),3500);
+}
+
+function formatDate(d){
+    const dt=new Date(d+'T00:00:00');
+    return dt.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+}
+</script>
+</body>
+</html>
